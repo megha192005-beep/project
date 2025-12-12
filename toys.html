@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toys - Smart Mart</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        /* NAVBAR */
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 26px;
+        }
+
+        .nav-link {
+            font-size: 18px;
+            font-weight: 500;
+            margin-left: 15px;
+        }
+
+        /* Go Home Button */
+        .go-home-btn {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 10px 25px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .go-home-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Toy Cards */
+        .toy-card {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .toy-card:hover {
+            transform: scale(1.02);
+        }
+
+        .toy-card img {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        /* Rotation on click */
+        .rotate-on-click {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .toy-name {
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        .toy-description {
+            font-size: 16px;
+            margin-top: 5px;
+        }
+
+        h2 {
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 py-3">
+        <a class="navbar-brand text-warning" href="index.html">Smart Mart</a>
+        <div class="ms-auto">
+            <a class="nav-link text-white d-inline" href="home.html">Home</a>
+            <a class="nav-link text-white d-inline" href="about.html">About</a>
+            <a class="nav-link text-white d-inline" href="offers.html">Offers</a>
+            <a class="nav-link text-white d-inline" href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Go Home Button -->
+    <div class="container text-center">
+        <a href="ex1.html" class="go-home-btn">Go Home</a>
+    </div>
+
+    <!-- TOYS CONTENT -->
+    <div class="container my-5">
+        <h2 class="text-center">Toys</h2>
+
+        <div class="row">
+
+            <!-- Example Toy Item -->
+            <div class="col-md-4">
+                <div class="toy-card">
+                    <img src="toy1.jpeg" alt="Teddy Bear">
+                    <div class="toy-name">Teddy Bear</div>
+                    <div class="toy-description">
+                        Soft and cuddly teddy bear for children of all ages.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="toy-card">
+                    <img src="toy2.jpeg" alt="Toy Car">
+                    <div class="toy-name">Toy Car</div>
+                    <div class="toy-description">
+                        Miniature car for racing and imaginative play.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="toy-card">
+                    <img src="toy3.jpeg" alt="Doll">
+                    <div class="toy-name">Doll</div>
+                    <div class="toy-description">
+                        Beautiful doll for creative play and storytelling.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="toy-card">
+                    <img src="toy4.jpeg" alt="Puzzle">
+                    <div class="toy-name">Puzzle</div>
+                    <div class="toy-description">
+                        Fun and challenging puzzle for all ages.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="toy-card">
+                    <img src="toy5.jpeg" alt="LEGO Set">
+                    <div class="toy-name">LEGO Set</div>
+                    <div class="toy-description">
+                        Build and create with this exciting LEGO set.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add more toy items as needed -->
+
+        </div>
+    </div>
+
+    <!-- CLICK ROTATION SCRIPT -->
+    <script>
+        const toyImages = document.querySelectorAll(".toy-card img");
+
+        toyImages.forEach(img => {
+            img.addEventListener("click", () => {
+                img.classList.add("rotate-on-click");
+
+                // Remove class after animation so it can rotate again
+                setTimeout(() => {
+                    img.classList.remove("rotate-on-click");
+                }, 600);
+            });
+        });
+    </script>
+
+</body>
+</html>
